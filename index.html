@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InterpelloAlert — Inglese & Sostegno (Campania & Lombardia)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #0f172a;
+      border-radius: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .animate-pulse-dot {
+      animation: pulse-dot 1.4s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+  <!-- Container Toast Notifiche In-App -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"></div>
+
+  <!-- =================================================================== -->
+  <!-- HEADER ISTITUZIONALE MOBILE-FIRST                                   -->
+  <!-- =================================================================== -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Logo & Titolo -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 via-blue-600 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight truncate">
+                InterpelloAlert
+              </h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                Inglese &amp; Sostegno • Campania &amp; Lombardia
+              </span>
+            </div>
+            <!-- Badge Stato Sync Live data.json -->
+            <div class="mt-1 flex flex-wrap items-center gap-2 text-xs">
+              <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+                <span id="sync-status-text">Modalità Demo/Locale</span>
+              </span>
+              <span id="sync-updated-at" class="text-slate-500 text-[11px]"></span>
+              <button
+                type="button"
+                onclick="loadLiveDataJson(true)"
+                class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 underline underline-offset-2"
+              >
+                Ricarica data.json
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Azioni Header -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Stato rapido USP & Gradi -->
+          <div class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse-dot"></span>
+            <span><strong id="header-active-usp-count">17</strong>/17 USP</span>
+            <span class="text-slate-300">|</span>
+            <span><strong id="header-active-grade-count">8</strong>/8 Gradi</span>
+          </div>
+
+          <!-- Notifiche Browser -->
+          <button
+            id="btn-enable-notif"
+            type="button"
+            onclick="requestBrowserNotifications()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition shadow-sm"
+          >
+            <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span id="notif-btn-label" class="hidden sm:inline">Notifiche Browser</span>
+            <span class="sm:hidden">Notifiche</span>
+          </button>
+
+          <!-- Aggiorna / Scansiona -->
+          <button
+            id="btn-scan-now"
+            type="button"
+            onclick="handleRefreshOrScan()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-xs sm:text-sm font-semibold transition shadow-md shadow-indigo-600/20"
+          >
+            <svg id="scan-icon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span id="scan-btn-label">Aggiorna / Scansiona</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- NAVIGAZIONE 3 SCHEDE (TAB) -->
+      <nav class="mt-3.5 flex gap-1 sm:gap-2 overflow-x-auto pb-0.5" aria-label="Sezioni principali">
+        <button
+          id="tab-btn-bacheca"
+          type="button"
+          onclick="switchTab('bacheca')"
+          class="tab-btn whitespace-nowrap px-3.5 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 transition flex items-center gap-2"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          Bacheca Interpelli
+          <span id="tab-badge-count" class="px-2 py-0.5 text-xs rounded-full bg-indigo-100 text-indigo-700 font-bold">15</span>
+        </button>
+
+        <button
+          id="tab-btn-monitor"
+          type="button"
+          onclick="switchTab('monitor')"
+          class="tab-btn whitespace-nowrap px-3.5 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 transition flex items-center gap-2"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+          </svg>
+          Monitor 17 USP, Gradi &amp; PDF
+        </button>
+
+        <button
+          id="tab-btn-telegram"
+          type="button"
+          onclick="switchTab('telegram')"
+          class="tab-btn whitespace-nowrap px-3.5 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 transition flex items-center gap-2"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          Automazione 24/7 (Email &amp; Sync)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MINI-CONSOLE SCANSIONE LIVE -->
+  <section id="live-scan-panel" class="hidden max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4">
+    <div class="bg-slate-900 text-slate-100 rounded-2xl border border-slate-700 shadow-lg overflow-hidden">
+      <div class="px-4 py-3 bg-slate-800/80 border-b border-slate-700 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-indigo-400 animate-pulse-dot"></span>
+          <h2 class="text-xs sm:text-sm font-bold tracking-wide uppercase text-slate-200">
+            Console Scansione Live — HTML + Allegati PDF (Inglese &amp; Sostegno)
+          </h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeScanPanel()"
+          class="text-xs text-slate-400 hover:text-white px-2.5 py-1 rounded-lg hover:bg-slate-700 transition"
+        >
+          Chiudi ✕
+        </button>
+      </div>
+      <div id="live-scan-log" class="p-4 font-mono text-xs space-y-1.5 max-h-48 overflow-y-auto custom-scroll"></div>
+    </div>
+  </section>
+
+  <!-- CONTENUTO PRINCIPALE -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: BACHECA INTERPELLI                                           -->
+    <!-- =================================================================== -->
+    <section id="tab-bacheca" class="space-y-5">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Visibili</p>
+          <p id="kpi-total" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">15</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Interpelli filtrati</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-indigo-100 p-4 shadow-sm">
+          <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">🇬🇧 Inglese</p>
+          <p id="kpi-inglese" class="text-2xl sm:text-3xl font-extrabold text-indigo-700 mt-1">11</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">EEIL, AM2B, AS2B, BB02</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-purple-100 p-4 shadow-sm">
+          <p class="text-xs font-semibold text-purple-600 uppercase tracking-wider">🧩 Sostegno</p>
+          <p id="kpi-sostegno" class="text-2xl sm:text-3xl font-extrabold text-purple-700 mt-1">4</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">ADAA, ADEE, ADMM, ADSS</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-emerald-100 p-4 shadow-sm">
+          <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">★ Salvati / Inviati</p>
+          <p id="kpi-saved" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Preferiti e candidature</p>
+        </div>
+      </div>
+
+      <!-- Barra Filtri -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <!-- Filtro Rapido Area -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 gap-1 self-start">
+            <button id="area-btn-Tutti" type="button" onclick="setAreaFilter('Tutti')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">
+              Tutti
+            </button>
+            <button id="area-btn-Inglese" type="button" onclick="setAreaFilter('Inglese')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">
+              🇬🇧 Inglese
+            </button>
+            <button id="area-btn-Sostegno" type="button" onclick="setAreaFilter('Sostegno')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">
+              🧩 Sostegno
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3 flex-wrap">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+              <input id="filter-fav-only" type="checkbox" onchange="renderInterpelli()" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              Solo preferiti
+            </label>
+            <button type="button" onclick="resetFilters()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline underline-offset-2">
+              Reimposta filtri
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <input
+            id="filter-search"
+            type="text"
+            oninput="renderInterpelli()"
+            placeholder="Cerca scuola, codice, PDF..."
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <select
+            id="filter-region"
+            onchange="populateProvinceFilter(); renderInterpelli();"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <option value="Tutte">Tutte le Regioni</option>
+            <option value="Campania">Campania (5 USP)</option>
+            <option value="Lombardia">Lombardia (12 USP)</option>
+          </select>
+          <select
+            id="filter-province"
+            onchange="renderInterpelli()"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <option value="Tutte">Tutte le Province</option>
+          </select>
+          <select
+            id="filter-grade"
+            onchange="renderInterpelli()"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <option value="Tutti">Tutti i Gradi / Classi</option>
+            <optgroup label="Lingua Inglese">
+              <option value="eng_primaria">Primaria Inglese (EEIL)</option>
+              <option value="eng_sec1">Secondaria I grado (AM2B/AB25)</option>
+              <option value="eng_sec2">Secondaria II grado (AS2B/AB24)</option>
+              <option value="eng_bb02">Conversazione Inglese (BB02)</option>
+            </optgroup>
+            <optgroup label="Sostegno">
+              <option value="sost_infanzia">Sostegno Infanzia (ADAA)</option>
+              <option value="sost_primaria">Sostegno Primaria (ADEE)</option>
+              <option value="sost_sec1">Sostegno I grado (ADMM)</option>
+              <option value="sost_sec2">Sostegno II grado (ADSS)</option>
+            </optgroup>
+          </select>
+          <select
+            id="filter-source"
+            onchange="renderInterpelli()"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <option value="Tutte">Tutte le Sorgenti</option>
+            <option value="HTML">Solo Testo HTML</option>
+            <option value="PDF URL">Solo Nome File PDF</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Griglia Interpelli -->
+      <div id="interpelli-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Stato Vuoto -->
+      <div id="interpelli-empty" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+        <p class="text-sm font-bold text-slate-700">Nessun interpello trovato con i filtri attuali.</p>
+        <p class="text-xs text-slate-500">Prova a modificare i criteri di ricerca oppure clicca su "Reimposta filtri".</p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: MONITOR 17 USP, GRADI & MOTORE PDF                           -->
+    <!-- =================================================================== -->
+    <section id="tab-monitor" class="hidden space-y-6">
+      <!-- Selezione 8 Gradi -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">1. Gradi e Classi di Concorso Monitorati</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Attiva solo le classi per cui vuoi ricevere avvisi via Email o Telegram.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setGradeSelection('all')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">Tutti (8)</button>
+            <button type="button" onclick="setGradeSelection('Inglese')" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold hover:bg-indigo-100 transition">Solo Inglese</button>
+            <button type="button" onclick="setGradeSelection('Sostegno')" class="px-3 py-1.5 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 text-xs font-semibold hover:bg-teal-100 transition">Solo Sostegno</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-600">🇬🇧 Lingua Inglese (4)</h3>
+            <div id="grades-grid-inglese" class="space-y-2"></div>
+          </div>
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-teal-600">🧩 Sostegno (4)</h3>
+            <div id="grades-grid-sostegno" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selezione 17 USP -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">2. Province / Ambiti Territoriali (17 USP)</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Scegli gli uffici scolastici da includere nello scraper automatico.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setUspSelection('all')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">Tutte (17)</button>
+            <button type="button" onclick="setUspSelection('Campania')" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold hover:bg-amber-100 transition">Solo Campania (5)</button>
+            <button type="button" onclick="setUspSelection('Lombardia')" class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 text-xs font-semibold hover:bg-blue-100 transition">Solo Lombardia (12)</button>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-700">Campania (5 Province)</h3>
+            <div id="usp-grid-campania" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          </div>
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-700">Lombardia (12 Province)</h3>
+            <div id="usp-grid-lombardia" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sandbox Motore Parser HTML + URL PDF -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">3. Sandbox Motore Parser (HTML + Nome File PDF)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">
+            Testa come lo scraper riconosce i bandi con titolo generico analizzando l'URL decodificato dell'allegato <code class="bg-slate-100 px-1 rounded">.pdf</code> (es. UAT Caserta).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="loadSandboxPreset('caserta_eeil')" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold hover:bg-indigo-100 transition">Preset Caserta EEIL (PDF)</button>
+          <button type="button" onclick="loadSandboxPreset('caserta_adaa')" class="px-3 py-1.5 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 text-xs font-semibold hover:bg-purple-100 transition">Preset Caserta ADAA (PDF)</button>
+          <button type="button" onclick="loadSandboxPreset('pdf_adee')" class="px-3 py-1.5 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 text-xs font-semibold hover:bg-teal-100 transition">Preset Avellino ADEE (PDF)</button>
+          <button type="button" onclick="loadSandboxPreset('mim_adss')" class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold hover:bg-blue-100 transition">Preset MIM ADSS (HTML)</button>
+          <button type="button" onclick="loadSandboxPreset('discard')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold hover:bg-slate-200 transition">Preset Scarto (A027)</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-3">
+            <div>
+              <label for="sandbox-title" class="block text-xs font-bold text-slate-700 mb-1">Titolo HTML pubblicato dall'USP</label>
+              <input
+                id="sandbox-title"
+                type="text"
+                oninput="runSandboxParser()"
+                value="Avviso di interpello urgente prot. 3310"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+            <div>
+              <label for="sandbox-pdf-url" class="block text-xs font-bold text-slate-700 mb-1">URL Allegato PDF</label>
+              <input
+                id="sandbox-pdf-url"
+                type="text"
+                oninput="runSandboxParser()"
+                value="https://www.uat-caserta.it/wp-content/uploads/2026/11/timbro_AVVISO-INTERPELLO-EEIL-LINGUA-INGLESE-PRIMARIA.pdf"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+          </div>
+          <div id="sandbox-result" class="rounded-2xl border border-slate-200 bg-slate-50 p-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: AUTOMAZIONE 24/7 (SYNC data.json + EMAIL & TELEGRAM)         -->
+    <!-- =================================================================== -->
+    <section id="tab-telegram" class="hidden space-y-6">
+
+      <!-- Selettore Canali di Notifica & Riepilogo -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Canali di Automazione 24/7 (GitHub Actions)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Scegli come ricevere gli avvisi. I 3 file qui sotto si aggiornano istantaneamente con le tue scelte.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold">
+              📍 <span id="bot-summary-usps">17</span>/17 Province
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold">
+              🇬🇧 <span id="bot-summary-eng">4</span>/4 Inglese
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 text-xs font-bold">
+              🧩 <span id="bot-summary-sost">4</span>/4 Sostegno
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <!-- Canale 1: Sync data.json (Sempre ON) -->
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5 flex items-start justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold text-emerald-950">🔄 Sync Web App (data.json)</p>
+              <p class="text-xs text-emerald-800 mt-0.5">Aggiorna automaticamente questa bacheca su GitHub Pages ogni 30 min.</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold uppercase shrink-0">Attivo</span>
+          </div>
+
+          <!-- Canale 2: Email Gmail SMTP (ON di default) -->
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5 flex items-start justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold text-slate-900">📧 Notifiche Email (Gmail)</p>
+              <p class="text-xs text-slate-500 mt-0.5">Invia una mail HTML formattata appena esce un nuovo interpello.</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
+              <input id="toggle-channel-email" type="checkbox" checked onchange="toggleChannel('email')" class="sr-only peer" />
+              <div class="w-10 h-5 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+            </label>
+          </div>
+
+          <!-- Canale 3: Bot Telegram (OFF di default) -->
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5 flex items-start justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold text-slate-900">✈️ Notifiche Bot Telegram</p>
+              <p class="text-xs text-slate-500 mt-0.5">Opzionale: invia anche un messaggio push istantaneo su Telegram.</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
+              <input id="toggle-channel-telegram" type="checkbox" onchange="toggleChannel('telegram')" class="sr-only peer" />
+              <div class="w-10 h-5 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Anteprima Grafica Email -->
+        <div id="email-preview-box" class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+          <div class="flex items-center justify-between text-xs text-slate-500 border-b border-slate-200 pb-2">
+            <span><strong>Anteprima Email in arrivo:</strong> Oggetto: <em>🔔 Nuovo Interpello [Caserta] — ADEE Sostegno Primaria</em></span>
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Gmail SMTP SSL</span>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 text-xs space-y-2 max-w-xl">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-bold">🧩 Sostegno Primaria (ADEE)</span>
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">📄 Rilevato da URL PDF</span>
+            </div>
+            <p class="font-bold text-slate-900 text-sm">IC "De Amicis" — Provincia di Caserta (Campania)</p>
+            <p class="text-slate-600">File allegato: <code class="bg-slate-100 px-1 rounded">timbro_interpello_ADEE_sostegno_primaria.pdf</code></p>
+            <div class="pt-1">
+              <span class="inline-block px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold">Apri Bando / PDF ↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini-Guida Ottimizzata per Android (4 passi + GitHub Pages) -->
+      <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-4 sm:p-5 shadow-md space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-bold flex items-center gap-2">
+            <span>📱</span> Guida Rapida da Smartphone Android (Zero PC, Gratis 24/7)
+          </h3>
+          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+            Aggiornamento Web + Email
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-500 text-white font-bold mb-2">1</span>
+            <p class="font-bold text-white">Password per le app Google</p>
+            <p class="text-slate-300 mt-1">Vai su <strong>myaccount.google.com</strong> → <em>Sicurezza</em> → attiva <em>Verifica in 2 passaggi</em> → cerca <strong>Password per le app</strong> e creane una chiamata <code class="bg-black/30 px-1 rounded">Interpelli</code> (16 lettere).</p>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-500 text-white font-bold mb-2">2</span>
+            <p class="font-bold text-white">Carica i file su GitHub</p>
+            <p class="text-slate-300 mt-1">Su <strong>github.com</strong> crea un repository pubblico (es. <code class="bg-black/30 px-1 rounded">interpelli</code>) e carica: <code class="bg-black/30 px-1 rounded">index.html</code>, <code class="bg-black/30 px-1 rounded">scraper.py</code>, <code class="bg-black/30 px-1 rounded">data.json</code> e <code class="bg-black/30 px-1 rounded">.github/workflows/monitor.yml</code>.</p>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-500 text-white font-bold mb-2">3</span>
+            <p class="font-bold text-white">Imposta i Secrets</p>
+            <p class="text-slate-300 mt-1">In <em>Settings → Secrets and variables → Actions</em> aggiungi <code class="bg-black/30 px-1 rounded">EMAIL_USER</code> (la tua Gmail), <code class="bg-black/30 px-1 rounded">EMAIL_PASS</code> (le 16 lettere) e <code class="bg-black/30 px-1 rounded">EMAIL_TO</code> (destinatario).</p>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-500 text-white font-bold mb-2">4</span>
+            <p class="font-bold text-white">Attiva GitHub Pages su Android</p>
+            <p class="text-slate-300 mt-1">In <em>Settings → Pages → Branch: main</em> salva. Apri il link in Chrome su Android → <strong>3 puntini (⋮) → "Aggiungi a schermata Home"</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blocco Codice 1: scraper.py -->
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-lg overflow-hidden">
+        <div class="px-4 py-3 bg-slate-800/90 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 text-xs font-mono font-bold">Python</span>
+            <span class="text-sm font-mono font-semibold text-white">scraper.py</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="copyText(document.getElementById('code-scraper').textContent, 'scraper.py')"
+              class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold transition"
+            >
+              Copia Codice
+            </button>
+            <button
+              type="button"
+              onclick="downloadFile('scraper.py', document.getElementById('code-scraper').textContent)"
+              class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition"
+            >
+              Scarica File
+            </button>
+          </div>
+        </div>
+        <pre class="p-4 text-xs font-mono text-slate-200 overflow-x-auto max-h-[420px] custom-scroll"><code id="code-scraper"></code></pre>
+      </div>
+
+      <!-- Blocco Codice 2: .github/workflows/monitor.yml -->
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-lg overflow-hidden">
+        <div class="px-4 py-3 bg-slate-800/90 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold">YAML</span>
+            <span class="text-sm font-mono font-semibold text-white">.github/workflows/monitor.yml</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="copyText(document.getElementById('code-workflow').textContent, 'monitor.yml')"
+              class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold transition"
+            >
+              Copia Codice
+            </button>
+            <button
+              type="button"
+              onclick="downloadFile('monitor.yml', document.getElementById('code-workflow').textContent)"
+              class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition"
+            >
+              Scarica File
+            </button>
+          </div>
+        </div>
+        <pre class="p-4 text-xs font-mono text-slate-200 overflow-x-auto max-h-[340px] custom-scroll"><code id="code-workflow"></code></pre>
+      </div>
+
+      <!-- Blocco Codice 3: data.json iniziale -->
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-lg overflow-hidden">
+        <div class="px-4 py-3 bg-slate-800/90 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-xs font-mono font-bold">JSON</span>
+            <span class="text-sm font-mono font-semibold text-white">data.json (iniziale con 11 interpelli reali)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="copyText(document.getElementById('code-datajson').textContent, 'data.json')"
+              class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold transition"
+            >
+              Copia JSON
+            </button>
+            <button
+              type="button"
+              onclick="downloadFile('data.json', document.getElementById('code-datajson').textContent)"
+              class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition"
+            >
+              Scarica data.json
+            </button>
+          </div>
+        </div>
+        <pre class="p-4 text-xs font-mono text-slate-200 overflow-x-auto max-h-[300px] custom-scroll"><code id="code-datajson"></code></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>InterpelloAlert — Inglese &amp; Sostegno (Campania &amp; Lombardia) · Ottimizzato per Android</p>
+      <p>Preferiti, candidature e filtri salvati in <code class="bg-slate-100 px-1 rounded">localStorage</code></p>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- LOGICA JAVASCRIPT APPLICAZIONE                                      -->
+  <!-- =================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. DEFINIZIONE 8 GRADI / CLASSI DI CONCORSO (4 INGLESE + 4 SOSTEGNO)
+    // =========================================================================
+    const GRADE_CONFIGS = [
+      // Lingua Inglese
+      {
+        id: 'eng_primaria',
+        area: 'Inglese',
+        emoji: '🇬🇧',
+        label: 'Primaria Inglese',
+        codes: 'EEIL, EEEE, specialista inglese',
+        keywords: ['eeil', 'eeee', 'specialista inglese', 'lingua inglese primaria', 'inglese primaria', 'inglese sc primaria'],
+      },
+      {
+        id: 'eng_sec1',
+        area: 'Inglese',
+        emoji: '🇬🇧',
+        label: 'Secondaria I grado Inglese',
+        codes: 'AM2B, AB25, inglese I grado',
+        keywords: ['am2b', 'ab25', 'inglese i grado', 'inglese primo grado'],
+      },
+      {
+        id: 'eng_sec2',
+        area: 'Inglese',
+        emoji: '🇬🇧',
+        label: 'Secondaria II grado Inglese',
+        codes: 'AS2B, AB24, inglese II grado',
+        keywords: ['as2b', 'ab24', 'inglese ii grado', 'inglese secondo grado'],
+      },
+      {
+        id: 'eng_bb02',
+        area: 'Inglese',
+        emoji: '🇬🇧',
+        label: 'Conversazione Inglese',
+        codes: 'BB02, conversazione inglese',
+        keywords: ['bb02', 'conversazione inglese', 'conversazione in lingua inglese'],
+      },
+      // Sostegno
+      {
+        id: 'sost_infanzia',
+        area: 'Sostegno',
+        emoji: '🧩',
+        label: 'Sostegno Infanzia',
+        codes: 'ADAA, sostegno infanzia, EH infanzia',
+        keywords: ['adaa', 'sostegno infanzia', 'posto sostegno infanzia', 'eh infanzia'],
+      },
+      {
+        id: 'sost_primaria',
+        area: 'Sostegno',
+        emoji: '🧩',
+        label: 'Sostegno Primaria',
+        codes: 'ADEE, sostegno primaria, EH, CH, DH',
+        keywords: ['adee', 'sostegno primaria', 'posto sostegno primaria', 'eh', 'ch', 'dh'],
+      },
+      {
+        id: 'sost_sec1',
+        area: 'Sostegno',
+        emoji: '🧩',
+        label: 'Sostegno Secondaria I grado',
+        codes: 'ADMM, sostegno I grado, sostegno medie',
+        keywords: ['admm', 'sostegno i grado', 'sostegno primo grado', 'sostegno medie', 'sostegno secondaria i grado'],
+      },
+      {
+        id: 'sost_sec2',
+        area: 'Sostegno',
+        emoji: '🧩',
+        label: 'Sostegno Secondaria II grado',
+        codes: 'ADSS, sostegno II grado, AD01–AD04',
+        keywords: ['adss', 'sostegno ii grado', 'sostegno secondo grado', 'sostegno superiori', 'ad01', 'ad02', 'ad03', 'ad04'],
+      },
+    ];
+
+    // =========================================================================
+    // 2. ELENCO UFFICIALE 17 USP (CAMPANIA: 5, LOMBARDIA: 12)
+    // =========================================================================
+    const USP_LIST = [
+      // Campania (5)
+      { id: 'napoli', region: 'Campania', province: 'Napoli', platform: 'WordPress RSS', url: 'https://www.uat-napoli.it/tag/interpelli-personale-docente/' },
+      { id: 'avellino', region: 'Campania', province: 'Avellino', platform: 'WordPress RSS', url: 'https://atavellino.it/avvisi/' },
+      { id: 'benevento', region: 'Campania', province: 'Benevento', platform: 'Scraping HTML', url: 'https://www.uspbenevento.it/uat/' },
+      { id: 'caserta', region: 'Campania', province: 'Caserta', platform: 'WordPress RSS + PDF', url: 'https://www.uat-caserta.it/' },
+      { id: 'salerno', region: 'Campania', province: 'Salerno', platform: 'Portale MIM', url: 'https://www.mim.gov.it/web/miur-usr-campania/uat-salerno' },
+      // Lombardia (12)
+      { id: 'bergamo', region: 'Lombardia', province: 'Bergamo', platform: 'Portale MIM', url: 'https://www.mim.gov.it/web/bergamo/interpelli-ricerca-supplenti' },
+      { id: 'brescia', region: 'Lombardia', province: 'Brescia', platform: 'Portale MIM', url: 'https://www.mim.gov.it/web/brescia/interpelli-ricerca-supplenti' },
+      { id: 'como', region: 'Lombardia', province: 'Como', platform: 'Portale MIM', url: 'https://www.mim.gov.it/web/como/interpelli-ricerca-supplenti' },
+      { id: 'cremona', region: 'Lombardia', province: 'Cremona', platform: 'Portale MIM', url: 'https://www.mim.gov.it/web/cremona/interpelli-ricerca-supplenti' },
+      { id: 'lecco', region: 'Lombardia', province: 'Lecco', platform: 'Portale MIM', url: 'https://www.mim.gov.it/web/lecco/interpelli-ricerca-supplenti' },
+      { id: 'lodi', region: 'Lombardia', province: 'Lodi', platform: 'Portale MIM', url: 'https://www.mim.gov.it/web/lodi/interpelli-ricerca-supplenti' },
+      { id: 'mantova', region: 'Lombardia', province: 'Mantova', platform: 'Portale MIM', url: 'https://www.mim.gov.it/web/mantova/interpelli-ricerca-supplenti' },
+      { id: 'milano', region: 'Lombardia', province: 'Milano', platform: 'Portale MIM', url: 'https://www.mim.gov.it/web/milano/interpelli-ricerca-supplenti' },
+      { id: 'monza-brianza', region: 'Lombardia', province: 'Monza e Brianza', platform: 'Portale MIM', url: 'https://www.mim.gov.it/web/monza-brianza/interpelli-ricerca-supplenti' },
+      { id: 'pavia', region: 'Lombardia', province: 'Pavia', platform: 'Portale MIM', url: 'https://www.mim.gov.it/web/pavia/interpelli-ricerca-supplenti' },
+      { id: 'sondrio', region: 'Lombardia', province: 'Sondrio', platform: 'Portale MIM', url: 'https://www.mim.gov.it/web/sondrio/interpelli-ricerca-supplenti' },
+      { id: 'varese', region: 'Lombardia', province: 'Varese', platform: 'Portale MIM', url: 'https://www.mim.gov.it/web/varese/interpelli-ricerca-supplenti' },
+    ];
+
+    // =========================================================================
+    // 3. DATASET INIZIALE: 11 INTERPELLI REALI INGLESE + 4 DEMO SOSTEGNO
+    // =========================================================================
+    const INITIAL_INTERPELLI = [
+      // --- 11 REALI 2026/2027 LINGUA INGLESE ---
+      {
+        id: 'real-1',
+        badgeType: 'Reale 2026/27',
+        area: 'Inglese',
+        gradeId: 'eng_primaria',
+        date: '07/12/2026',
+        region: 'Lombardia',
+        province: 'Brescia',
+        school: 'IC di Nave',
+        classLabel: 'Primaria Inglese (EEIL)',
+        details: '1 posto, 24 ore/sett.',
+        source: 'HTML',
+        matchInfo: 'Match HTML: "lingua inglese"',
+        pdfFilename: '',
+        url: 'https://www.mim.gov.it/web/brescia/-/avviso-di-interpello-per-conferimento-di-una-supplenza-fuori-graduatoria-2546',
+      },
+      {
+        id: 'real-2',
+        badgeType: 'Reale 2026/27',
+        area: 'Inglese',
+        gradeId: 'eng_primaria',
+        date: '30/11/2026',
+        region: 'Lombardia',
+        province: 'Brescia',
+        school: 'IC di Capo di Ponte',
+        classLabel: 'Primaria Inglese (EEIL)',
+        details: '1 posto, 24 ore/sett.',
+        source: 'HTML',
+        matchInfo: 'Match HTML: "lingua inglese"',
+        pdfFilename: '',
+        url: 'https://www.mim.gov.it/web/brescia/-/avviso-di-interpello-per-conferimento-di-una-supplenza-fuori-graduatoria-2507',
+      },
+      {
+        id: 'real-7',
+        badgeType: 'Reale 2026/27',
+        area: 'Inglese',
+        gradeId: 'eng_bb02',
+        date: '30/11/2026',
+        region: 'Campania',
+        province: 'Napoli',
+        school: 'IS "Rosmini" (Palma Campania)',
+        classLabel: 'Conversazione Inglese (BB02)',
+        details: 'Interpello nazionale',
+        source: 'HTML',
+        matchInfo: 'Match HTML: "BB02"',
+        pdfFilename: '',
+        url: 'https://www.uat-napoli.it/2026/11/',
+      },
+      {
+        id: 'real-3',
+        badgeType: 'Reale 2026/27',
+        area: 'Inglese',
+        gradeId: 'eng_primaria',
+        date: '26/11/2026',
+        region: 'Lombardia',
+        province: 'Como',
+        school: 'IC Olgiate Comasco',
+        classLabel: 'Primaria Inglese (EEIL)',
+        details: 'Posto comune + Inglese a.s. 2026/27',
+        source: 'HTML',
+        matchInfo: 'Match HTML: "inglese"',
+        pdfFilename: '',
+        url: 'https://www.mim.gov.it/web/como/interpelli-ricerca-supplenti',
+      },
+      {
+        id: 'real-4',
+        badgeType: 'Reale 2026/27',
+        area: 'Inglese',
+        gradeId: 'eng_sec2',
+        date: '25/11/2026',
+        region: 'Lombardia',
+        province: 'Varese',
+        school: 'Liceo Scientifico "Sereni" (Luino)',
+        classLabel: 'Secondaria II Inglese (AS2B)',
+        details: 'Spezzone 15 ore/sett.',
+        source: 'HTML',
+        matchInfo: 'Match HTML: "AS2B"',
+        pdfFilename: '',
+        url: 'https://www.mim.gov.it/web/varese/-/interpello-liceo-scientifico-sereni-luino-spezzone-15-ore-lingua-inglese-classe-di-concorso-as2b',
+      },
+      {
+        id: 'real-8',
+        badgeType: 'Reale 2026/27',
+        area: 'Inglese',
+        gradeId: 'eng_primaria',
+        date: '25/11/2026',
+        region: 'Campania',
+        province: 'Caserta',
+        school: 'IC "L. Da Vinci" (Villa Literno)',
+        classLabel: 'Primaria Inglese (EEIL)',
+        details: 'Supplenza breve (candidatura su Argo)',
+        source: 'PDF URL',
+        matchInfo: 'Match PDF URL: "LINGUA-INGLESE"',
+        pdfFilename: 'timbro_AVVISO-INTERPELLO-LINGUA-INGLESE-1.pdf',
+        url: 'https://www.uat-caserta.it/wp-content/uploads/2026/11/timbro_AVVISO-INTERPELLO-LINGUA-INGLESE-1.pdf',
+      },
+      {
+        id: 'real-5',
+        badgeType: 'Reale 2026/27',
+        area: 'Inglese',
+        gradeId: 'eng_sec1',
+        date: '09/11/2026',
+        region: 'Lombardia',
+        province: 'Milano',
+        school: 'CPIA 2 "Ilaria Alpi" (Cinisello Balsamo)',
+        classLabel: 'Secondaria I Inglese (AM2B)',
+        details: '6 ore/sett. fino al 30/06/2027',
+        source: 'HTML',
+        matchInfo: 'Match HTML: "AM2B"',
+        pdfFilename: '',
+        url: 'https://www.mim.gov.it/web/milano/-/cpia-2-ilaria-alpi-cinisello-balsamo-3',
+      },
+      {
+        id: 'real-6',
+        badgeType: 'Reale 2026/27',
+        area: 'Inglese',
+        gradeId: 'eng_bb02',
+        date: '04/11/2026',
+        region: 'Lombardia',
+        province: 'Milano',
+        school: 'Liceo "Erasmo da Rotterdam" (Sesto S.G.)',
+        classLabel: 'Conversazione Inglese (BB02)',
+        details: '2 ore/sett. fino al 30/06/2027',
+        source: 'HTML',
+        matchInfo: 'Match HTML: "BB02"',
+        pdfFilename: '',
+        url: 'https://www.mim.gov.it/web/milano/-/liceo-erasmo-da-rotterdam-sesto-san-giovanni',
+      },
+      {
+        id: 'real-9',
+        badgeType: 'Reale 2026/27',
+        area: 'Inglese',
+        gradeId: 'eng_primaria',
+        date: '28/10/2026',
+        region: 'Campania',
+        province: 'Napoli',
+        school: 'IC "Forio 1" (Forio)',
+        classLabel: 'Primaria Inglese (EEIL)',
+        details: 'Specializzazione lingua inglese primaria',
+        source: 'HTML',
+        matchInfo: 'Match HTML: "lingua inglese primaria"',
+        pdfFilename: '',
+        url: 'https://www.uat-napoli.it/interpello-specializzazione-insegnamento-lingua-inglese-nella-scuola-primaria-ic-forio-1-forio-na/',
+      },
+      {
+        id: 'real-10',
+        badgeType: 'Reale 2026/27',
+        area: 'Inglese',
+        gradeId: 'eng_primaria',
+        date: '14/10/2026',
+        region: 'Campania',
+        province: 'Caserta',
+        school: 'IC "D. Cimarosa" (Aversa)',
+        classLabel: 'Primaria Inglese (EEIL)',
+        details: '24 ore/sett. fino ad avente diritto',
+        source: 'PDF URL',
+        matchInfo: 'Match PDF URL: "inglese_sc._primaria"',
+        pdfFilename: 'timbro_protocollo_Interpello_inglese_sc._primaria.pdf',
+        url: 'https://www.uat-caserta.it/wp-content/uploads/2026/10/timbro_protocollo_Interpello_inglese_sc._primaria.pdf',
+      },
+      {
+        id: 'real-11',
+        badgeType: 'Reale 2026/27',
+        area: 'Inglese',
+        gradeId: 'eng_primaria',
+        date: '06/10/2026',
+        region: 'Campania',
+        province: 'Salerno',
+        school: 'IC Castellabate',
+        classLabel: 'Primaria Inglese (EEIL)',
+        details: 'Supplenza breve (OM 27/2026)',
+        source: 'HTML',
+        matchInfo: 'Match HTML: "lingua inglese"',
+        pdfFilename: '',
+        url: 'https://www.mim.gov.it/web/miur-usr-campania/-/interpello-per-reclutamento-di-docenti-su-posto-lingua-inglese-scuola-primaria-cl-conc-comune-lingua-per-supplenza-breve-ai-sensi-dell-art-14-c-16-om-',
+      },
+      // --- 4 CARD DEMO SOSTEGNO (ADAA, ADEE, ADMM, ADSS) ---
+      {
+        id: 'demo-sost-1',
+        badgeType: 'Demo Sostegno',
+        area: 'Sostegno',
+        gradeId: 'sost_infanzia',
+        date: '08/12/2026',
+        region: 'Campania',
+        province: 'Napoli',
+        school: 'IC "Pascoli" (Demo)',
+        classLabel: 'Sostegno Infanzia (ADAA)',
+        details: '25 ore/sett.',
+        source: 'HTML',
+        matchInfo: 'Match HTML: "ADAA"',
+        pdfFilename: '',
+        url: 'https://www.uat-napoli.it/tag/interpelli-personale-docente/',
+      },
+      {
+        id: 'demo-sost-2',
+        badgeType: 'Demo Sostegno',
+        area: 'Sostegno',
+        gradeId: 'sost_primaria',
+        date: '06/12/2026',
+        region: 'Campania',
+        province: 'Caserta',
+        school: 'IC "De Amicis" (Demo)',
+        classLabel: 'Sostegno Primaria (ADEE)',
+        details: '24 ore/sett. — Titolo generico intercettato dal nome file PDF',
+        source: 'PDF URL',
+        matchInfo: 'Match PDF URL: "ADEE", "sostegno_primaria"',
+        pdfFilename: 'timbro_interpello_ADEE_sostegno_primaria.pdf',
+        url: 'https://www.uat-caserta.it/wp-content/uploads/2026/12/timbro_interpello_ADEE_sostegno_primaria.pdf',
+      },
+      {
+        id: 'demo-sost-3',
+        badgeType: 'Demo Sostegno',
+        area: 'Sostegno',
+        gradeId: 'sost_sec1',
+        date: '05/12/2026',
+        region: 'Lombardia',
+        province: 'Milano',
+        school: 'IC "Manzoni" (Demo)',
+        classLabel: 'Sostegno I grado (ADMM)',
+        details: '18 ore/sett.',
+        source: 'HTML',
+        matchInfo: 'Match HTML: "ADMM"',
+        pdfFilename: '',
+        url: 'https://www.mim.gov.it/web/milano/interpelli-ricerca-supplenti',
+      },
+      {
+        id: 'demo-sost-4',
+        badgeType: 'Demo Sostegno',
+        area: 'Sostegno',
+        gradeId: 'sost_sec2',
+        date: '03/12/2026',
+        region: 'Lombardia',
+        province: 'Bergamo',
+        school: 'IIS "Natta" (Demo)',
+        classLabel: 'Sostegno II grado (ADSS)',
+        details: '18 ore/sett.',
+        source: 'HTML',
+        matchInfo: 'Match HTML: "ADSS"',
+        pdfFilename: '',
+        url: 'https://www.mim.gov.it/web/bergamo/interpelli-ricerca-supplenti',
+      },
+    ];
+
+    // =========================================================================
+    // 4. STATO APPLICAZIONE, SYNC LIVE data.json & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'interpello_alert_eng_sost_v3';
+    let syncStatus = {
+      mode: 'local', // 'live' | 'local'
+      updatedAt: null,
+      liveItems: null,
+    };
+
+    let state = {
+      favorites: [],
+      applied: [],
+      activeUsps: USP_LIST.map((u) => u.id),
+      activeGrades: GRADE_CONFIGS.map((g) => g.id),
+      simulatedItems: [],
+      areaFilter: 'Tutti',
+      channels: { email: true, telegram: false },
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.favorites = Array.isArray(parsed.favorites) ? parsed.favorites : [];
+          state.applied = Array.isArray(parsed.applied) ? parsed.applied : [];
+          state.activeUsps = Array.isArray(parsed.activeUsps) ? parsed.activeUsps : USP_LIST.map((u) => u.id);
+          state.activeGrades = Array.isArray(parsed.activeGrades) ? parsed.activeGrades : GRADE_CONFIGS.map((g) => g.id);
+          state.simulatedItems = Array.isArray(parsed.simulatedItems) ? parsed.simulatedItems : [];
+          if (parsed.channels) {
+            state.channels.email = parsed.channels.email !== false;
+            state.channels.telegram = Boolean(parsed.channels.telegram);
+          }
+        }
+      } catch (e) {
+        console.warn('localStorage non disponibile:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Errore salvataggio localStorage:', e);
+      }
+    }
+
+    function getAllInterpelli() {
+      const base = Array.isArray(syncStatus.liveItems) ? syncStatus.liveItems : INITIAL_INTERPELLI;
+      return [...state.simulatedItems, ...base];
+    }
+
+    function updateSyncBadgeUI() {
+      const badge = document.getElementById('sync-status-badge');
+      const dot = document.getElementById('sync-status-dot');
+      const text = document.getElementById('sync-status-text');
+      const updated = document.getElementById('sync-updated-at');
+
+      if (syncStatus.mode === 'live') {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse-dot';
+        text.textContent = 'Sync Live: data.json';
+        updated.textContent = syncStatus.updatedAt ? `Aggiornato: ${syncStatus.updatedAt}` : '';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-800 border border-amber-200';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        text.textContent = 'Modalità Demo/Locale';
+        updated.textContent = 'Dataset integrato (11 reali + 4 demo)';
+      }
+    }
+
+    async function loadLiveDataJson(showFeedback = false) {
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || !Array.isArray(data.items)) throw new Error('Formato data.json non valido');
+
+        syncStatus.mode = 'live';
+        syncStatus.liveItems = data.items;
+        syncStatus.updatedAt = data.updated_at || new Date().toLocaleString('it-IT');
+        updateSyncBadgeUI();
+        renderInterpelli();
+        if (showFeedback) {
+          showToast('Sync Live completato!', `Caricati ${data.items.length} interpelli reali da data.json.`, 'success');
+        }
+        return true;
+      } catch (err) {
+        syncStatus.mode = 'local';
+        syncStatus.liveItems = null;
+        syncStatus.updatedAt = null;
+        updateSyncBadgeUI();
+        if (showFeedback) {
+          showToast('Modalità Demo/Locale', 'File data.json non trovato in questa posizione. Uso il dataset integrato.', 'info');
+        }
+        return false;
+      }
+    }
+
+    async function handleRefreshOrScan() {
+      if (syncStatus.mode === 'live') {
+        await loadLiveDataJson(true);
+      } else {
+        await startLiveScan();
+      }
+    }
+
+    function toggleChannel(channelName) {
+      state.channels[channelName] = document.getElementById(`toggle-channel-${channelName}`).checked;
+      saveState();
+      const preview = document.getElementById('email-preview-box');
+      if (preview) {
+        if (state.channels.email) preview.classList.remove('hidden');
+        else preview.classList.add('hidden');
+      }
+      updateGeneratedCode();
+    }
+
+    // =========================================================================
+    // 5. TOAST, CLIPBOARD, DOWNLOAD & NOTIFICHE BROWSER
+    // =========================================================================
+    function showToast(title, message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const styles = {
+        success: 'bg-emerald-900 text-white border-emerald-700',
+        warning: 'bg-amber-900 text-white border-amber-700',
+        info: 'bg-slate-900 text-white border-slate-700',
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto rounded-xl border px-4 py-3 shadow-xl text-xs transition-all duration-300 ${styles[type] || styles.info}`;
+      el.innerHTML = `<p class="font-bold">${escapeHtml(title)}</p><p class="text-white/80 mt-0.5">${escapeHtml(message)}</p>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    function copyText(text, label = 'Testo') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Copiato negli appunti', `${label} pronto da incollare.`, 'success');
+      } catch (err) {
+        showToast('Copia non riuscita', 'Seleziona e copia il testo manualmente.', 'warning');
+      }
+    }
+
+    function downloadFile(filename, content) {
+      try {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Download avviato', `File ${filename} scaricato.`, 'success');
+      } catch (err) {
+        showToast('Errore download', 'Usa il pulsante Copia Codice.', 'warning');
+      }
+    }
+
+    function updateNotifButtonUI() {
+      const label = document.getElementById('notif-btn-label');
+      if (!label) return;
+      if (!('Notification' in window)) {
+        label.textContent = 'Notifiche non supp.';
+      } else if (Notification.permission === 'granted') {
+        label.textContent = 'Notifiche Attive ✓';
+      } else if (Notification.permission === 'denied') {
+        label.textContent = 'Notifiche Bloccate';
+      } else {
+        label.textContent = 'Notifiche Browser';
+      }
+    }
+
+    function requestBrowserNotifications() {
+      if (!('Notification' in window)) {
+        showToast('Non supportato', 'Il browser attuale non supporta le notifiche desktop/mobile.', 'warning');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        showToast('Già attive', 'Le notifiche del browser sono abilitate.', 'success');
+        return;
+      }
+      Notification.requestPermission().then((perm) => {
+        updateNotifButtonUI();
+        if (perm === 'granted') {
+          showToast('Notifiche abilitate', 'Riceverai avvisi quando la scansione trova nuovi interpelli.', 'success');
+        } else {
+          showToast('Permesso negato', 'Puoi comunque usare le notifiche Email o Telegram 24/7.', 'info');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. NAVIGAZIONE TAB & CONTATORI HEADER
+    // =========================================================================
+    function switchTab(tabName) {
+      const tabs = ['bacheca', 'monitor', 'telegram'];
+      tabs.forEach((t) => {
+        const sec = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (!sec || !btn) return;
+        if (t === tabName) {
+          sec.classList.remove('hidden');
+          btn.classList.add('border-indigo-600', 'text-indigo-700', 'bg-indigo-50/70');
+          btn.classList.remove('border-transparent', 'text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100');
+        } else {
+          sec.classList.add('hidden');
+          btn.classList.remove('border-indigo-600', 'text-indigo-700', 'bg-indigo-50/70');
+          btn.classList.add('border-transparent', 'text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100');
+        }
+      });
+    }
+
+    function updateHeaderCounters() {
+      const uspCount = state.activeUsps.length;
+      const gradeCount = state.activeGrades.length;
+      const engCount = GRADE_CONFIGS.filter((g) => g.area === 'Inglese' && state.activeGrades.includes(g.id)).length;
+      const sostCount = GRADE_CONFIGS.filter((g) => g.area === 'Sostegno' && state.activeGrades.includes(g.id)).length;
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setText('header-active-usp-count', uspCount);
+      setText('header-active-grade-count', gradeCount);
+      setText('bot-summary-usps', uspCount);
+      setText('bot-summary-eng', engCount);
+      setText('bot-summary-sost', sostCount);
+    }
+
+    // =========================================================================
+    // 7. TAB 1: FILTRI BACHECA, PREFERITI, CANDIDATURE & RENDERING
+    // =========================================================================
+    function populateProvinceFilter() {
+      const regionSel = document.getElementById('filter-region');
+      const provSel = document.getElementById('filter-province');
+      if (!provSel) return;
+
+      const selectedRegion = regionSel ? regionSel.value : 'Tutte';
+      const currentProv = provSel.value || 'Tutte';
+      const filteredUsps = selectedRegion === 'Tutte'
+        ? USP_LIST
+        : USP_LIST.filter((u) => u.region === selectedRegion);
+
+      provSel.innerHTML =
+        '<option value="Tutte">Tutte le Province</option>' +
+        filteredUsps
+          .map((u) => `<option value="${escapeHtml(u.province)}">${escapeHtml(u.province)} (${escapeHtml(u.region)})</option>`)
+          .join('');
+
+      if (filteredUsps.some((u) => u.province === currentProv)) {
+        provSel.value = currentProv;
+      } else {
+        provSel.value = 'Tutte';
+      }
+    }
+
+    function setAreaFilter(area) {
+      state.areaFilter = area;
+      ['Tutti', 'Inglese', 'Sostegno'].forEach((a) => {
+        const btn = document.getElementById(`area-btn-${a}`);
+        if (!btn) return;
+        if (a === area) {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-indigo-700 shadow-sm';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+        }
+      });
+      renderInterpelli();
+    }
+
+    function resetFilters() {
+      const searchEl = document.getElementById('filter-search');
+      const regionEl = document.getElementById('filter-region');
+      const gradeEl = document.getElementById('filter-grade');
+      const sourceEl = document.getElementById('filter-source');
+      const favEl = document.getElementById('filter-fav-only');
+      if (searchEl) searchEl.value = '';
+      if (regionEl) regionEl.value = 'Tutte';
+      populateProvinceFilter();
+      if (gradeEl) gradeEl.value = 'Tutti';
+      if (sourceEl) sourceEl.value = 'Tutte';
+      if (favEl) favEl.checked = false;
+      setAreaFilter('Tutti');
+    }
+
+    function toggleFavorite(id) {
+      state.favorites = state.favorites.includes(id)
+        ? state.favorites.filter((x) => x !== id)
+        : [...state.favorites, id];
+      saveState();
+      renderInterpelli();
+    }
+
+    function toggleApplied(id) {
+      state.applied = state.applied.includes(id)
+        ? state.applied.filter((x) => x !== id)
+        : [...state.applied, id];
+      saveState();
+      renderInterpelli();
+    }
+
+    function renderInterpelli() {
+      const all = getAllInterpelli();
+      const search = (document.getElementById('filter-search')?.value || '').trim().toLowerCase();
+      const region = document.getElementById('filter-region')?.value || 'Tutte';
+      const province = document.getElementById('filter-province')?.value || 'Tutte';
+      const grade = document.getElementById('filter-grade')?.value || 'Tutti';
+      const source = document.getElementById('filter-source')?.value || 'Tutte';
+      const favOnly = Boolean(document.getElementById('filter-fav-only')?.checked);
+
+      const filtered = all.filter((item) => {
+        if (state.areaFilter !== 'Tutti' && item.area !== state.areaFilter) return false;
+        if (region !== 'Tutte' && item.region !== region) return false;
+        if (province !== 'Tutte' && item.province !== province) return false;
+        if (grade !== 'Tutti' && item.gradeId !== grade) return false;
+        if (source !== 'Tutte' && item.source !== source) return false;
+        if (favOnly && !state.favorites.includes(item.id)) return false;
+        if (search) {
+          const hay = `${item.school} ${item.province} ${item.region} ${item.classLabel} ${item.details} ${item.pdfFilename || ''} ${item.matchInfo || ''}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      const engCount = filtered.filter((i) => i.area === 'Inglese').length;
+      const sostCount = filtered.filter((i) => i.area === 'Sostegno').length;
+      const savedSet = new Set([...state.favorites, ...state.applied]);
+
+      document.getElementById('kpi-total').textContent = filtered.length;
+      document.getElementById('kpi-inglese').textContent = engCount;
+      document.getElementById('kpi-sostegno').textContent = sostCount;
+      document.getElementById('kpi-saved').textContent = savedSet.size;
+      document.getElementById('tab-badge-count').textContent = filtered.length;
+
+      const grid = document.getElementById('interpelli-grid');
+      const empty = document.getElementById('interpelli-empty');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((item) => {
+          const isFav = state.favorites.includes(item.id);
+          const isApplied = state.applied.includes(item.id);
+          const areaBadge =
+            item.area === 'Sostegno'
+              ? 'bg-purple-50 text-purple-800 border-purple-200'
+              : 'bg-indigo-50 text-indigo-800 border-indigo-200';
+          const sourceBadge =
+            item.source === 'PDF URL'
+              ? 'bg-amber-50 text-amber-800 border-amber-200'
+              : 'bg-slate-100 text-slate-700 border-slate-200';
+
+          return `
+            <article class="bg-white rounded-2xl border ${isApplied ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} shadow-sm hover:shadow-md transition p-4 flex flex-col justify-between gap-3.5">
+              <div class="space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${areaBadge}">
+                      ${item.area === 'Sostegno' ? '🧩' : '🇬🇧'} ${escapeHtml(item.classLabel)}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${sourceBadge}">
+                      ${item.source === 'PDF URL' ? '📄 PDF URL' : '🌐 HTML'}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600">
+                      ${escapeHtml(item.badgeType || 'USP')}
+                    </span>
+                  </div>
+                  <span class="text-xs font-semibold text-slate-500 whitespace-nowrap">${escapeHtml(item.date)}</span>
+                </div>
+
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${escapeHtml(item.school)}</h3>
+                  <p class="text-xs font-semibold text-slate-600 mt-0.5">📍 ${escapeHtml(item.province)} (${escapeHtml(item.region)})</p>
+                  <p class="text-xs text-slate-600 mt-1.5">${escapeHtml(item.details)}</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl border border-slate-200/80 px-3 py-2 text-[11px] text-slate-600 space-y-1">
+                  <p><strong class="text-slate-700">Rilevamento:</strong> ${escapeHtml(item.matchInfo || 'Match automatico')}</p>
+                  ${item.pdfFilename ? `<p class="font-mono text-purple-700 break-all"><strong>File:</strong> ${escapeHtml(item.pdfFilename)}</p>` : ''}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onclick="toggleFavorite('${escapeHtml(item.id)}')"
+                    class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition ${
+                      isFav ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                    }"
+                  >
+                    ${isFav ? '★ Salvato' : '☆ Salva'}
+                  </button>
+                  <button
+                    type="button"
+                    onclick="toggleApplied('${escapeHtml(item.id)}')"
+                    class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition ${
+                      isApplied ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                    }"
+                  >
+                    ${isApplied ? '✓ Candidato' : 'Segna inviato'}
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onclick="copyText('${escapeHtml(item.url)}', 'Link bando')"
+                    class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition"
+                  >
+                    Copia Link
+                  </button>
+                  <a
+                    href="${escapeHtml(item.url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition shadow-sm"
+                  >
+                    Apri Bando ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // 8. SIMULATORE SCANSIONE LIVE (IN MODALITÀ LOCALE/DEMO)
+    // =========================================================================
+    function closeScanPanel() {
+      const panel = document.getElementById('live-scan-panel');
+      if (panel) panel.classList.add('hidden');
+    }
+
+    async function startLiveScan() {
+      const panel = document.getElementById('live-scan-panel');
+      const log = document.getElementById('live-scan-log');
+      const icon = document.getElementById('scan-icon');
+      if (!panel || !log) return;
+
+      panel.classList.remove('hidden');
+      log.innerHTML = '';
+      if (icon) icon.classList.add('animate-spin');
+
+      const addLog = (msg, color = 'text-slate-300') => {
+        const line = document.createElement('div');
+        line.className = color;
+        line.textContent = `[${new Date().toLocaleTimeString('it-IT')}] ${msg}`;
+        log.appendChild(line);
+        log.scrollTop = log.scrollHeight;
+      };
+
+      const activeUsps = USP_LIST.filter((u) => state.activeUsps.includes(u.id));
+      addLog(`Avvio scansione su ${activeUsps.length} USP e ${state.activeGrades.length} gradi attivi...`, 'text-indigo-300');
+
+      const steps = [
+        { msg: 'Controllo portale MIM Lombardia (Milano, Brescia, Bergamo, Varese)...', color: 'text-slate-300' },
+        { msg: 'Controllo WordPress RSS Campania (Napoli, Avellino, Caserta)...', color: 'text-slate-300' },
+        { msg: 'Ispezione allegati .pdf su UAT Caserta: decodifica URL in corso...', color: 'text-amber-300' },
+        { msg: 'MATCH PDF URL rilevato: timbro_interpello_ADEE_sostegno_primaria_caserta.pdf', color: 'text-emerald-400' },
+      ];
+
+      for (const s of steps) {
+        await new Promise((r) => setTimeout(r, 450));
+        addLog(s.msg, s.color);
+      }
+
+      const simId = `sim-${Date.now()}`;
+      const newSim = {
+        id: simId,
+        badgeType: 'Nuovo (Demo Live)',
+        area: 'Sostegno',
+        gradeId: 'sost_primaria',
+        date: new Date().toLocaleDateString('it-IT'),
+        region: 'Campania',
+        province: 'Caserta',
+        school: 'IC "Ruggiero" (Caserta) — Rilevato da Scansione',
+        classLabel: 'Sostegno Primaria (ADEE)',
+        details: '24 ore/sett. — Titolo generico intercettato dal nome file PDF',
+        source: 'PDF URL',
+        matchInfo: 'Match PDF URL: "ADEE", "sostegno_primaria"',
+        pdfFilename: 'timbro_interpello_ADEE_sostegno_primaria_caserta.pdf',
+        url: 'https://www.uat-caserta.it/',
+      };
+
+      state.simulatedItems = [newSim, ...state.simulatedItems.slice(0, 4)];
+      saveState();
+      renderInterpelli();
+      if (icon) icon.classList.remove('animate-spin');
+
+      addLog('Scansione completata. 1 nuovo avviso aggiunto in cima alla bacheca.', 'text-emerald-300');
+      showToast('Nuovo interpello rilevato!', 'Caserta — Sostegno Primaria (ADEE) da URL PDF.', 'success');
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('InterpelloAlert — Nuovo Avviso', {
+          body: 'Caserta: Sostegno Primaria (ADEE) rilevato da allegato PDF.',
+        });
+      }
+    }
+
+    // =========================================================================
+    // 9. TAB 2: GESTIONE GRADI, 17 USP & SANDBOX PARSER
+    // =========================================================================
+    function toggleGrade(id) {
+      state.activeGrades = state.activeGrades.includes(id)
+        ? state.activeGrades.filter((x) => x !== id)
+        : [...state.activeGrades, id];
+      saveState();
+      renderGradeGrids();
+      updateHeaderCounters();
+      runSandboxParser();
+      updateGeneratedCode();
+    }
+
+    function setGradeSelection(mode) {
+      if (mode === 'all') state.activeGrades = GRADE_CONFIGS.map((g) => g.id);
+      else state.activeGrades = GRADE_CONFIGS.filter((g) => g.area === mode).map((g) => g.id);
+      saveState();
+      renderGradeGrids();
+      updateHeaderCounters();
+      runSandboxParser();
+      updateGeneratedCode();
+      showToast('Gradi aggiornati', `Attivi ${state.activeGrades.length}/8 gradi nel monitoraggio.`, 'info');
+    }
+
+    function renderGradeGrids() {
+      const renderRow = (g) => {
+        const active = state.activeGrades.includes(g.id);
+        const accent = g.area === 'Sostegno' ? 'peer-checked:bg-teal-600' : 'peer-checked:bg-indigo-600';
+        const border = active
+          ? g.area === 'Sostegno'
+            ? 'bg-teal-50/40 border-teal-200'
+            : 'bg-indigo-50/40 border-indigo-200'
+          : 'bg-slate-50 border-slate-200 opacity-65';
+
+        return `
+          <div class="rounded-xl border p-3 flex items-center justify-between gap-3 transition ${border}">
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-slate-900">${g.emoji} ${escapeHtml(g.label)}</p>
+              <p class="text-xs text-slate-500 font-mono mt-0.5 truncate">${escapeHtml(g.codes)}</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" ${active ? 'checked' : ''} onchange="toggleGrade('${g.id}')" class="sr-only peer" />
+              <div class="w-10 h-5 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all ${accent}"></div>
+            </label>
+          </div>
+        `;
+      };
+
+      document.getElementById('grades-grid-inglese').innerHTML = GRADE_CONFIGS.filter((g) => g.area === 'Inglese').map(renderRow).join('');
+      document.getElementById('grades-grid-sostegno').innerHTML = GRADE_CONFIGS.filter((g) => g.area === 'Sostegno').map(renderRow).join('');
+    }
+
+    function toggleUsp(id) {
+      state.activeUsps = state.activeUsps.includes(id)
+        ? state.activeUsps.filter((x) => x !== id)
+        : [...state.activeUsps, id];
+      saveState();
+      renderUspGrids();
+      updateHeaderCounters();
+      updateGeneratedCode();
+    }
+
+    function setUspSelection(mode) {
+      if (mode === 'all') state.activeUsps = USP_LIST.map((u) => u.id);
+      else state.activeUsps = USP_LIST.filter((u) => u.region === mode).map((u) => u.id);
+      saveState();
+      renderUspGrids();
+      updateHeaderCounters();
+      updateGeneratedCode();
+      showToast('Province aggiornate', `Attive ${state.activeUsps.length}/17 province.`, 'info');
+    }
+
+    function renderUspGrids() {
+      const renderCard = (u) => {
+        const active = state.activeUsps.includes(u.id);
+        return `
+          <div class="rounded-xl border p-3.5 flex items-start justify-between gap-3 transition ${
+            active ? 'bg-white border-indigo-200 shadow-sm' : 'bg-slate-50 border-slate-200 opacity-65'
+          }">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-sm text-slate-900">${escapeHtml(u.province)}</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(u.platform)}</span>
+              </div>
+              <a href="${escapeHtml(u.url)}" target="_blank" rel="noopener noreferrer" class="block text-xs text-indigo-600 hover:underline truncate mt-1">
+                ${escapeHtml(u.url)}
+              </a>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
+              <input type="checkbox" ${active ? 'checked' : ''} onchange="toggleUsp('${u.id}')" class="sr-only peer" />
+              <div class="w-10 h-5 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+            </label>
+          </div>
+        `;
+      };
+
+      document.getElementById('usp-grid-campania').innerHTML = USP_LIST.filter((u) => u.region === 'Campania').map(renderCard).join('');
+      document.getElementById('usp-grid-lombardia').innerHTML = USP_LIST.filter((u) => u.region === 'Lombardia').map(renderCard).join('');
+    }
+
+    // Sandbox Motore Parser HTML + URL PDF
+    function loadSandboxPreset(preset) {
+      const t = document.getElementById('sandbox-title');
+      const u = document.getElementById('sandbox-pdf-url');
+      if (preset === 'caserta_eeil') {
+        t.value = 'Avviso di interpello urgente prot. 3310';
+        u.value = 'https://www.uat-caserta.it/wp-content/uploads/2026/11/timbro_AVVISO-INTERPELLO-EEIL-LINGUA-INGLESE-PRIMARIA.pdf';
+      } else if (preset === 'caserta_adaa') {
+        t.value = 'Avviso di interpello urgente prot. 4812';
+        u.value = 'https://www.uat-caserta.it/wp-content/uploads/2026/12/timbro_avviso_interpello_ADAA_sostegno_infanzia_EH.pdf';
+      } else if (preset === 'pdf_adee') {
+        t.value = 'Pubblicazione decreto prot. 774';
+        u.value = 'https://atavellino.it/wp-content/uploads/2026/12/interpello_posto_sostegno_primaria_ADEE_EH.pdf';
+      } else if (preset === 'mim_adss') {
+        t.value = 'Interpello sostegno II grado ADSS - 18 ore fino al 30/06';
+        u.value = 'https://www.mim.gov.it/documents/allegato_prot_991.pdf';
+      } else {
+        t.value = 'Avviso interpello Matematica e Fisica A027';
+        u.value = 'https://www.uat-caserta.it/wp-content/uploads/2026/12/timbro_interpello_A027_matematica.pdf';
+      }
+      runSandboxParser();
+    }
+
+    function normalizeTextForParser(str) {
+      let decoded = str || '';
+      try {
+        decoded = decodeURIComponent(decoded);
+      } catch (e) {}
+      return decoded.replace(/[_\-./\\?=&%]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function runSandboxParser() {
+      const titleRaw = document.getElementById('sandbox-title').value || '';
+      const pdfUrlRaw = document.getElementById('sandbox-pdf-url').value || '';
+
+      let decodedUrl = pdfUrlRaw;
+      try {
+        decodedUrl = decodeURIComponent(pdfUrlRaw);
+      } catch (e) {}
+
+      const normTitle = normalizeTextForParser(titleRaw);
+      const filename = (decodedUrl.split('/').pop() || decodedUrl);
+      const normPdf = normalizeTextForParser(filename);
+
+      const activeGrades = GRADE_CONFIGS.filter((g) => state.activeGrades.includes(g.id));
+      const matchedCategories = [];
+      let htmlMatched = false;
+      let pdfMatched = false;
+
+      activeGrades.forEach((g) => {
+        const pattern = new RegExp(
+          '\\b(' + g.keywords.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')).join('|') + ')\\b',
+          'gi'
+        );
+        const mHtml = normTitle.match(pattern) || [];
+        const mPdf = normPdf.match(pattern) || [];
+        if (mHtml.length > 0 || mPdf.length > 0) {
+          if (mHtml.length > 0) htmlMatched = true;
+          if (mPdf.length > 0) pdfMatched = true;
+          matchedCategories.push({
+            grade: g,
+            terms: [...new Set([...mHtml, ...mPdf].map((x) => x.toUpperCase()))],
+          });
+        }
+      });
+
+      const box = document.getElementById('sandbox-result');
+      const triggered = matchedCategories.length > 0;
+      const onlyPdf = !htmlMatched && pdfMatched;
+
+      if (triggered) {
+        box.className = `rounded-2xl border p-4 sm:p-5 flex flex-col justify-between gap-3 ${
+          onlyPdf ? 'bg-amber-50 border-amber-300 text-amber-950' : 'bg-emerald-50 border-emerald-300 text-emerald-950'
+        }`;
+        box.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-sm font-extrabold">
+                ${onlyPdf ? '🔔 NOTIFICA TELEGRAM ATTIVA (DA URL PDF!)' : '🔔 NOTIFICA TELEGRAM ATTIVA'}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${onlyPdf ? 'bg-amber-200 text-amber-900' : 'bg-emerald-200 text-emerald-900'}">
+                ${onlyPdf ? 'Sorgente: URL PDF' : pdfMatched ? 'Sorgente: HTML + PDF' : 'Sorgente: HTML'}
+              </span>
+            </div>
+
+            <div class="bg-white/85 rounded-xl p-3 border border-black/10 space-y-1.5 text-xs">
+              <div><strong>URL decodificato:</strong> <span class="font-mono break-all text-slate-600">${escapeHtml(decodedUrl)}</span></div>
+              <div><strong>HTML normalizzato:</strong> <span class="font-mono text-slate-700">${escapeHtml(normTitle)}</span></div>
+              <div><strong>Nome PDF normalizzato:</strong> <span class="font-mono text-purple-800">${escapeHtml(normPdf)}</span></div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="text-xs font-bold uppercase tracking-wider opacity-80">Categorie e codici agganciati:</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${matchedCategories
+                .map(
+                  (c) => `<span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">${c.grade.emoji} ${escapeHtml(c.grade.label)} (${escapeHtml(c.terms.join(', '))})</span>`
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        box.className = 'rounded-2xl border border-slate-200 bg-slate-50 text-slate-700 p-4 sm:p-5 flex flex-col justify-between gap-3';
+        box.innerHTML = `
+          <div class="space-y-2">
+            <span class="text-sm font-extrabold text-slate-800">⛔ Nessuna notifica (Avviso scartato)</span>
+            <p class="text-xs text-slate-600">
+              Nessuno dei <strong>${activeGrades.length} gradi attivi</strong> corrisponde al titolo HTML o al nome del file PDF.
+            </p>
+            <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-1 text-xs">
+              <div><strong>HTML normalizzato:</strong> <span class="font-mono">${escapeHtml(normTitle)}</span></div>
+              <div><strong>Nome PDF normalizzato:</strong> <span class="font-mono">${escapeHtml(normPdf)}</span></div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 10. TAB 3: GENERATORE DINAMICO scraper.py, monitor.yml & data.json
+    // =========================================================================
+    function updateGeneratedCode() {
+      const selectedUsps = USP_LIST.filter((u) => state.activeUsps.includes(u.id));
+      const selectedGrades = GRADE_CONFIGS.filter((g) => state.activeGrades.includes(g.id));
+      const useEmail = state.channels.email;
+      const useTelegram = state.channels.telegram;
+
+      const uspLines = selectedUsps
+        .map((u) => `    {"regione": "${u.region}", "provincia": "${u.province}", "url": "${u.url}"},`)
+        .join('\n');
+
+      const gradeLines = selectedGrades
+        .map(
+          (g) =>
+            `    {"id": "${g.id}", "area": "${g.area}", "emoji": "${g.emoji}", "label": "${g.label}", "keywords": ${JSON.stringify(g.keywords)}},`
+        )
+        .join('\n');
+
+      const scraperPy = `#!/usr/bin/env python3
+"""
+InterpelloAlert — Inglese & Sostegno (Campania & Lombardia)
+Monitora ${selectedUsps.length} USP e ${selectedGrades.length} gradi/classi attivi.
+- Analizza sia il testo HTML sia l'URL/nome decodificato degli allegati .pdf
+- Aggiorna automaticamente data.json (ultimi 150 interpelli) per la Web App
+- Notifiche Email (Gmail SMTP): ${useEmail ? 'ATTIVE' : 'DISATTIVATE'}
+- Notifiche Telegram: ${useTelegram ? 'ATTIVE' : 'DISATTIVATE'}
+"""
+
+import json
+import os
+import re
+import smtplib
+from datetime import datetime
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+from pathlib import Path
+from urllib.parse import urljoin, unquote
+
+import requests
+from bs4 import BeautifulSoup
+
+ENABLE_EMAIL = ${useEmail ? 'True' : 'False'}
+ENABLE_TELEGRAM = ${useTelegram ? 'True' : 'False'}
+
+EMAIL_USER = os.environ.get("EMAIL_USER", "")
+EMAIL_PASS = os.environ.get("EMAIL_PASS", "")
+EMAIL_TO = os.environ.get("EMAIL_TO", "")
+
+TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
+
+SEEN_FILE = Path("seen.json")
+DATA_FILE = Path("data.json")
+MAX_ITEMS = 150
+
+USP_SOURCES = [
+${uspLines || '    # Nessuna provincia selezionata'}
+]
+
+CATEGORIES = [
+${gradeLines || '    # Nessun grado selezionato'}
+]
+
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; InterpelloAlertBot/3.0)"}
+
+
+def normalize_text(raw: str) -> str:
+    """Decodifica URL (%20, ecc.) e converte separatori (_, -, ., /) in spazi."""
+    decoded = unquote(raw or "")
+    return re.sub(r"[_\\-./\\\\?=&%]+", " ", decoded).strip()
+
+
+def load_seen() -> set:
+    if SEEN_FILE.exists():
+        try:
+            return set(json.loads(SEEN_FILE.read_text(encoding="utf-8")))
+        except Exception:
+            return set()
+    return set()
+
+
+def save_seen(seen: set) -> None:
+    SEEN_FILE.write_text(
+        json.dumps(sorted(seen), indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+
+def load_data_items() -> list:
+    if DATA_FILE.exists():
+        try:
+            data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+            return data.get("items", []) if isinstance(data, dict) else []
+        except Exception:
+            return []
+    return []
+
+
+def save_data_items(items: list) -> None:
+    payload = {
+        "updated_at": datetime.now().strftime("%d/%m/%Y %H:%M"),
+        "items": items[:MAX_ITEMS],
+    }
+    DATA_FILE.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+
+def send_email_notification(new_items: list) -> None:
+    if not ENABLE_EMAIL or not new_items:
+        return
+    if not (EMAIL_USER and EMAIL_PASS and EMAIL_TO):
+        print("[DRY-RUN EMAIL] Variabili EMAIL_USER/EMAIL_PASS/EMAIL_TO non impostate.")
+        return
+
+    subject = (
+        f"🔔 {len(new_items)} Nuov{'o' if len(new_items) == 1 else 'i'} Interpell{'o' if len(new_items) == 1 else 'i'} "
+        f"({new_items[0]['province']})"
+    )
+
+    cards_html = ""
+    for it in new_items:
+        badge_bg = "#eef2ff" if it["area"] == "Inglese" else "#f3e8ff"
+        badge_fg = "#1d4ed8" if it["area"] == "Inglese" else "#6b21a8"
+        cards_html += f"""
+        <div style="border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:12px;background:#ffffff;">
+          <div style="margin-bottom:6px;">
+            <span style="background:{badge_bg};color:{badge_fg};padding:3px 8px;border-radius:6px;font-size:12px;font-weight:bold;">
+              {it['classLabel']}
+            </span>
+            <span style="background:#f1f5f9;color:#334155;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:bold;margin-left:6px;">
+              {it['province']} ({it['region']})
+            </span>
+            <span style="background:#fef3c7;color:#92400e;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:bold;margin-left:6px;">
+              {it['source']}
+            </span>
+          </div>
+          <h3 style="margin:6px 0;font-size:15px;color:#0f172a;">{it['school']}</h3>
+          <p style="margin:4px 0 10px;font-size:13px;color:#475569;">{it['details']} ({it['matchInfo']})</p>
+          <a href="{it['url']}" style="display:inline-block;background:#4f46e5;color:#ffffff;text-decoration:none;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:bold;">
+            Apri Bando / PDF ↗
+          </a>
+        </div>
+        """
+
+    html_body = f"""
+    <html>
+      <body style="font-family:Arial,sans-serif;background:#f8fafc;padding:16px;color:#1e293b;">
+        <h2 style="color:#1e1b4b;margin-top:0;">InterpelloAlert — Nuovi Avvisi Rilevati</h2>
+        {cards_html}
+        <p style="font-size:11px;color:#64748b;">Aggiornamento automatico generato da GitHub Actions.</p>
+      </body>
+    </html>
+    """
+
+    msg = MIMEMultipart("alternative")
+    msg["Subject"] = subject
+    msg["From"] = EMAIL_USER
+    msg["To"] = EMAIL_TO
+    msg.attach(MIMEText(html_body, "html", "utf-8"))
+
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as server:
+        server.login(EMAIL_USER, EMAIL_PASS)
+        server.sendmail(EMAIL_USER, [EMAIL_TO], msg.as_string())
+    print(f"[EMAIL] Inviata notifica con {len(new_items)} interpelli a {EMAIL_TO}")
+
+
+def send_telegram_notification(it: dict) -> None:
+    if not ENABLE_TELEGRAM or not (TELEGRAM_TOKEN and TELEGRAM_CHAT_ID):
+        return
+    emoji = "🇬🇧" if it["area"] == "Inglese" else "🧩"
+    text = (
+        f"{emoji} <b>Nuovo Interpello</b>\\n"
+        f"📍 <b>{it['province']}</b> ({it['region']})\\n"
+        f"🏷️ <b>{it['classLabel']}</b>\\n"
+        f"📝 {it['school']}\\n"
+        f"🔎 {it['source']} — {it['matchInfo']}\\n"
+        f"🔗 <a href=\\"{it['url']}\\">Apri Avviso / PDF</a>"
+    )
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    requests.post(
+        url,
+        json={"chat_id": TELEGRAM_CHAT_ID, "text": text, "parse_mode": "HTML"},
+        timeout=15,
+    )
+
+
+def match_categories(norm_html: str, norm_pdf: str, is_pdf: bool):
+    matched = []
+    source_html = False
+    source_pdf = False
+    for cat in CATEGORIES:
+        regex = re.compile(
+            r"\\b(" + "|".join(re.escape(k).replace(r"\\ ", r"\\s+") for k in cat["keywords"]) + r")\\b",
+            re.IGNORECASE,
+        )
+        m_html = regex.findall(norm_html)
+        m_pdf = regex.findall(norm_pdf) if is_pdf else []
+        if m_html or m_pdf:
+            if m_html:
+                source_html = True
+            if m_pdf:
+                source_pdf = True
+            terms = sorted({m.upper() for m in (m_html + m_pdf)})
+            matched.append((cat, terms))
+    return matched, source_html, source_pdf
+
+
+def check_usp(source: dict, seen: set) -> list:
+    found = []
+    try:
+        resp = requests.get(source["url"], headers=HEADERS, timeout=20)
+        resp.raise_for_status()
+    except Exception as exc:
+        print(f"[ERRORE] {source['provincia']}: {exc}")
+        return []
+
+    soup = BeautifulSoup(resp.text, "html.parser")
+    today_str = datetime.now().strftime("%d/%m/%Y")
+
+    for link in soup.find_all("a", href=True):
+        href = link["href"].strip()
+        if not href or href.startswith("#") or href.startswith("javascript:"):
+            continue
+
+        full_url = urljoin(source["url"], href)
+        if full_url in seen:
+            continue
+
+        text_html = link.get_text(" ", strip=True)
+        norm_html = normalize_text(text_html)
+        is_pdf = ".pdf" in full_url.lower()
+        filename = unquote(full_url.split("/")[-1])
+        norm_pdf = normalize_text(filename)
+
+        matched, from_html, from_pdf = match_categories(norm_html, norm_pdf, is_pdf)
+        if not matched:
+            continue
+
+        primary_cat, terms = matched[0]
+        source_type = "PDF URL" if (from_pdf and not from_html) else "HTML"
+        item = {
+            "id": f"live-{abs(hash(full_url))}",
+            "badgeType": "Live USP",
+            "area": primary_cat["area"],
+            "gradeId": primary_cat["id"],
+            "date": today_str,
+            "region": source["regione"],
+            "province": source["provincia"],
+            "school": text_html if len(text_html) > 5 else f"Avviso PDF ({source['provincia']})",
+            "classLabel": primary_cat["label"],
+            "details": f"Rilevato automaticamente da {source['provincia']}",
+            "source": source_type,
+            "matchInfo": f"Match {source_type}: {', '.join(terms)}",
+            "pdfFilename": filename if is_pdf else "",
+            "url": full_url,
+        }
+        found.append(item)
+        seen.add(full_url)
+        send_telegram_notification(item)
+
+    return found
+
+
+def main() -> None:
+    seen = load_seen()
+    existing_items = load_data_items()
+    new_items = []
+
+    for src in USP_SOURCES:
+        new_items.extend(check_usp(src, seen))
+
+    if new_items:
+        all_items = new_items + existing_items
+        save_data_items(all_items)
+        save_seen(seen)
+        send_email_notification(new_items)
+        print(f"Trovati {len(new_items)} nuovi interpelli. data.json aggiornato.")
+    else:
+        save_data_items(existing_items)
+        print("Nessun nuovo interpello rilevato.")
+
+
+if __name__ == "__main__":
+    main()
+`;
+
+      const envLines = [];
+      if (useEmail) {
+        envLines.push('          EMAIL_USER: ${{ secrets.EMAIL_USER }}');
+        envLines.push('          EMAIL_PASS: ${{ secrets.EMAIL_PASS }}');
+        envLines.push('          EMAIL_TO: ${{ secrets.EMAIL_TO }}');
+      }
+      if (useTelegram) {
+        envLines.push('          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}');
+        envLines.push('          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}');
+      }
+
+      const workflowYml = `name: InterpelloAlert — Sync data.json & Notifiche
+
+on:
+  schedule:
+    # Controllo automatico ogni 30 minuti
+    - cron: '*/30 * * * *'
+  workflow_dispatch: # Avvio manuale dalla scheda Actions
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installa dipendenze
+        run: pip install requests beautifulsoup4
+
+      - name: Esegui scraper USP (HTML + URL PDF)
+        env:
+${envLines.join('\n') || '          # Solo aggiornamento data.json'}
+        run: python scraper.py
+
+      - name: Commit automatico data.json e seen.json
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data.json seen.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Aggiorna data.json e seen.json"
+          git push
+`;
+
+      const initialDataJson = JSON.stringify(
+        {
+          updated_at: new Date().toLocaleString('it-IT'),
+          items: INITIAL_INTERPELLI.filter((i) => i.badgeType === 'Reale 2026/27'),
+        },
+        null,
+        2
+      );
+
+      document.getElementById('code-scraper').textContent = scraperPy;
+      document.getElementById('code-workflow').textContent = workflowYml;
+      document.getElementById('code-datajson').textContent = initialDataJson;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // =========================================================================
+    // 11. INIZIALIZZAZIONE
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      const emailCb = document.getElementById('toggle-channel-email');
+      const tgCb = document.getElementById('toggle-channel-telegram');
+      if (emailCb) emailCb.checked = state.channels.email;
+      if (tgCb) tgCb.checked = state.channels.telegram;
+      const preview = document.getElementById('email-preview-box');
+      if (preview && !state.channels.email) preview.classList.add('hidden');
+
+      populateProvinceFilter();
+      updateNotifButtonUI();
+      updateHeaderCounters();
+      setAreaFilter('Tutti');
+      renderGradeGrids();
+      renderUspGrids();
+      runSandboxParser();
+      updateGeneratedCode();
+      switchTab('bacheca');
+      loadLiveDataJson(false);
+    });
+  </script>
+</body>
+</html>
