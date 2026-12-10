@@ -1,0 +1,40 @@
+name: InterpelloAlert — Sync data.json & Notifiche
+
+on:
+  schedule:
+    # Controllo automatico ogni 30 minuti
+    - cron: '*/30 * * * *'
+  workflow_dispatch: # Avvio manuale dalla scheda Actions
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installa dipendenze
+        run: pip install requests beautifulsoup4
+
+      - name: Esegui scraper USP (HTML + URL PDF)
+        env:
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: python scraper.py
+
+      - name: Commit automatico data.json e seen.json
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data.json seen.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Aggiorna data.json e seen.json"
+          git push
