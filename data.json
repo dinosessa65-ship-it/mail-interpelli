@@ -1,6 +1,38 @@
 {
-  "updated_at": "11/12/2026 00:52",
+  "updated_at": "11/12/2026 15:56",
   "items": [
+    {
+      "id": "live-3516295331465056692",
+      "badgeType": "Live USP",
+      "area": "Sostegno",
+      "gradeId": "sost_infanzia",
+      "date": "11/12/2026",
+      "region": "Campania",
+      "province": "Napoli",
+      "school": "Interpello per la selezione personale per n. 1 docente di sostegno scuola INFANZIA classe di concorso ADAA – 1° Istituto Comprensivo “Tenente Mario De Rosa” – Sant’Anastasia (NA)",
+      "classLabel": "Sostegno Infanzia",
+      "details": "Rilevato automaticamente da Napoli",
+      "source": "HTML",
+      "matchInfo": "Match HTML: ADAA",
+      "pdfFilename": "",
+      "url": "https://www.uat-napoli.it/interpello-per-la-selezione-personale-per-n-1-docente-di-sostegno-scuola-infanzia-classe-di-concorso-adaa-1-istituto-comprensivo-tenente-mario-de-rosa-santanastas/"
+    },
+    {
+      "id": "live-1746049937179957496",
+      "badgeType": "Live USP",
+      "area": "Inglese",
+      "gradeId": "eng_primaria",
+      "date": "11/12/2026",
+      "region": "Lombardia",
+      "province": "Varese",
+      "school": "ICS GERMIGNAGA Interpello n. 12 Supplenza Breve al 22.12.2026 EEEE POSTO COMUNE",
+      "classLabel": "Primaria Inglese",
+      "details": "Rilevato automaticamente da Varese",
+      "source": "HTML",
+      "matchInfo": "Match HTML: EEEE",
+      "pdfFilename": "",
+      "url": "https://www.mim.gov.it/web/varese/-/ics-germignaga-interpello-n-12-supplenza-breve-al-22-12-2026-eeee-posto-comune"
+    },
     {
       "id": "live-176829612822602618",
       "badgeType": "Live USP",
