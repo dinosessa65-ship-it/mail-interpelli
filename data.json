@@ -1,6 +1,22 @@
 {
-  "updated_at": "12/12/2026 07:57",
+  "updated_at": "12/12/2026 23:38",
   "items": [
+    {
+      "id": "live-8075429464391280281",
+      "badgeType": "Live USP",
+      "area": "Inglese",
+      "gradeId": "eng_primaria",
+      "date": "12/12/2026",
+      "region": "Lombardia",
+      "province": "Varese",
+      "school": "Interpello EEEE supplenza breve fino al 22/12/26 - IC Frattini Caravate",
+      "classLabel": "Primaria Inglese",
+      "details": "Rilevato automaticamente da Varese",
+      "source": "HTML",
+      "matchInfo": "Match HTML: EEEE",
+      "pdfFilename": "",
+      "url": "https://www.mim.gov.it/web/varese/-/interpello-eeee-supplenza-breve-fino-al-22-12-26-ic-frattini-caravate"
+    },
     {
       "id": "live-3516295331465056692",
       "badgeType": "Live USP",
