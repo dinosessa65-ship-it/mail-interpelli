@@ -1,6 +1,22 @@
 {
-  "updated_at": "14/12/2026 17:45",
+  "updated_at": "15/12/2026 13:32",
   "items": [
+    {
+      "id": "live-8100152069083172863",
+      "badgeType": "Live USP",
+      "area": "Sostegno",
+      "gradeId": "sost_primaria",
+      "date": "15/12/2026",
+      "region": "Lombardia",
+      "province": "Varese",
+      "school": "INTERPELLO 1 POSTO ADEE SOSTEGNO PRIMARIA I.C. DANTE ALIGHIERI CASSANO MAGNAGO",
+      "classLabel": "Sostegno Primaria",
+      "details": "Rilevato automaticamente da Varese",
+      "source": "HTML",
+      "matchInfo": "Match HTML: ADEE, SOSTEGNO PRIMARIA",
+      "pdfFilename": "",
+      "url": "https://www.mim.gov.it/web/varese/-/interpello-1-posto-adee-sostegno-primaria-i-c-dante-alighieri-cassano-magnago"
+    },
     {
       "id": "live-594447447731806825",
       "badgeType": "Live USP",
