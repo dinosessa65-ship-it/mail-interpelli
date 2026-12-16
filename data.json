@@ -1,6 +1,38 @@
 {
-  "updated_at": "16/12/2026 06:50",
+  "updated_at": "16/12/2026 17:39",
   "items": [
+    {
+      "id": "live-2176067961565359252",
+      "badgeType": "Live USP",
+      "area": "Inglese",
+      "gradeId": "eng_sec1",
+      "date": "16/12/2026",
+      "region": "Lombardia",
+      "province": "Monza e Brianza",
+      "school": "Interpello per supplenza su classe di concorso AM2B (Inglese) - scuola sec. di I grado",
+      "classLabel": "Secondaria I grado Inglese",
+      "details": "Rilevato automaticamente da Monza e Brianza",
+      "source": "HTML",
+      "matchInfo": "Match HTML: AM2B",
+      "pdfFilename": "",
+      "url": "https://www.mim.gov.it/web/monza-brianza/-/interpello-per-supplenza-su-classe-di-concorso-am2b-inglese-scuola-sec-di-i-grado-1"
+    },
+    {
+      "id": "live-9041158858776630467",
+      "badgeType": "Live USP",
+      "area": "Sostegno",
+      "gradeId": "sost_primaria",
+      "date": "16/12/2026",
+      "region": "Lombardia",
+      "province": "Varese",
+      "school": "Avviso interpello_I.C. E. Fermi Cavaria con Premezzo_Sostegno Primaria",
+      "classLabel": "Sostegno Primaria",
+      "details": "Rilevato automaticamente da Varese",
+      "source": "HTML",
+      "matchInfo": "Match HTML: SOSTEGNO PRIMARIA",
+      "pdfFilename": "",
+      "url": "https://www.mim.gov.it/web/varese/-/avviso-interpello_i-c-e-fermi-cavaria-con-premezzo_sostegno-primaria"
+    },
     {
       "id": "live-8100152069083172863",
       "badgeType": "Live USP",
