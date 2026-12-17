@@ -1,6 +1,22 @@
 {
-  "updated_at": "17/12/2026 16:59",
+  "updated_at": "17/12/2026 20:58",
   "items": [
+    {
+      "id": "live-160520106026047577",
+      "badgeType": "Live USP",
+      "area": "Inglese",
+      "gradeId": "eng_bb02",
+      "date": "17/12/2026",
+      "region": "Campania",
+      "province": "Napoli",
+      "school": "INTERPELLO NAZIONALE PER SUPPLENZA SU CLASSE DI CONCORSO BB02 (CONVERSAZIONE INGLESE) – NAIS11600G – I.S. L.C. ITCG ROSMINI PALMA CAMPANIA",
+      "classLabel": "Conversazione Inglese",
+      "details": "Rilevato automaticamente da Napoli",
+      "source": "HTML",
+      "matchInfo": "Match HTML: BB02, CONVERSAZIONE INGLESE",
+      "pdfFilename": "",
+      "url": "https://www.uat-napoli.it/interpello-nazionale-per-supplenza-su-classe-di-concorso-bb02-conversazione-inglese-nais11600g-i-s-l-c-itcg-rosmini-palma-campania/"
+    },
     {
       "id": "live-2952080704675698323",
       "badgeType": "Live USP",
