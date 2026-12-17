@@ -1,6 +1,22 @@
 {
-  "updated_at": "17/12/2026 03:44",
+  "updated_at": "17/12/2026 10:40",
   "items": [
+    {
+      "id": "live-2952080704675698323",
+      "badgeType": "Live USP",
+      "area": "Sostegno",
+      "gradeId": "sost_primaria",
+      "date": "17/12/2026",
+      "region": "Campania",
+      "province": "Caserta",
+      "school": "Rettifica, limitatamente all’anno scolastico 2026/27, delle dotazioni organiche di sostegno in deroga e dell’incarico a tempo determinato per ADEE",
+      "classLabel": "Sostegno Primaria",
+      "details": "Rilevato automaticamente da Caserta",
+      "source": "HTML",
+      "matchInfo": "Match HTML: ADEE",
+      "pdfFilename": "",
+      "url": "https://www.uat-caserta.it/2026/12/17/rettifica-limitatamente-allanno-scolastico-2026-27-delle-dotazioni-organiche-di-sostegno-in-deroga-e-dellincarico-a-tempo-determinato-per-adee/"
+    },
     {
       "id": "live-2176067961565359252",
       "badgeType": "Live USP",
