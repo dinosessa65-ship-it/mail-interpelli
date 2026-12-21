@@ -1,6 +1,22 @@
 {
-  "updated_at": "21/12/2026 05:58",
+  "updated_at": "21/12/2026 14:03",
   "items": [
+    {
+      "id": "live-7061597591740752294",
+      "badgeType": "Live USP",
+      "area": "Sostegno",
+      "gradeId": "sost_infanzia",
+      "date": "21/12/2026",
+      "region": "Campania",
+      "province": "Napoli",
+      "school": "Interpello finalizzato al reclutamento di n. 1 docente specializzato su posto di Sostegno Scuola dell’Infanzia (ADAA) – IC “MARCONI-TORRICELLI” – Casandrino (NA)",
+      "classLabel": "Sostegno Infanzia",
+      "details": "Rilevato automaticamente da Napoli",
+      "source": "HTML",
+      "matchInfo": "Match HTML: ADAA",
+      "pdfFilename": "",
+      "url": "https://www.uat-napoli.it/interpello-finalizzato-al-reclutamento-di-n-1-docente-specializzato-su-posto-di-sostegno-scuola-dellinfanzia-adaa-ic-marconi-torricelli-casandrino-na/"
+    },
     {
       "id": "live-160520106026047577",
       "badgeType": "Live USP",
