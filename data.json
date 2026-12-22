@@ -1,6 +1,38 @@
 {
-  "updated_at": "21/12/2026 22:09",
+  "updated_at": "22/12/2026 03:24",
   "items": [
+    {
+      "id": "live-4427719703848027200",
+      "badgeType": "Live USP",
+      "area": "Sostegno",
+      "gradeId": "sost_primaria",
+      "date": "22/12/2026",
+      "region": "Lombardia",
+      "province": "Varese",
+      "school": "VAIC86600X - interpello ADEE 1 posto di sostegno Scuola Primaria 24 ore dal 07/01/2027 al 30/06/2027",
+      "classLabel": "Sostegno Primaria",
+      "details": "Rilevato automaticamente da Varese",
+      "source": "HTML",
+      "matchInfo": "Match HTML: ADEE",
+      "pdfFilename": "",
+      "url": "https://www.mim.gov.it/web/varese/-/vaic86600x-interpello-adee-1-posto-di-sostegno-scuola-primaria-24-ore-dal-07-01-2027-al-30-06-2027"
+    },
+    {
+      "id": "live-1635891400924376600",
+      "badgeType": "Live USP",
+      "area": "Sostegno",
+      "gradeId": "sost_primaria",
+      "date": "22/12/2026",
+      "region": "Lombardia",
+      "province": "Varese",
+      "school": "avviso_interpello_ADEE_primaria_21 dicembre 2026_cuveglio",
+      "classLabel": "Sostegno Primaria",
+      "details": "Rilevato automaticamente da Varese",
+      "source": "HTML",
+      "matchInfo": "Match HTML: ADEE",
+      "pdfFilename": "",
+      "url": "https://www.mim.gov.it/web/varese/-/avviso_interpello_adee_primaria_21-dicembre-2026_cuveglio"
+    },
     {
       "id": "live-7061597591740752294",
       "badgeType": "Live USP",
@@ -2368,38 +2400,6 @@
       "matchInfo": "Match HTML: \"lingua inglese primaria\"",
       "pdfFilename": "",
       "url": "https://www.uat-napoli.it/interpello-specializzazione-insegnamento-lingua-inglese-nella-scuola-primaria-ic-forio-1-forio-na/"
-    },
-    {
-      "id": "real-10",
-      "badgeType": "Reale 2026/27",
-      "area": "Inglese",
-      "gradeId": "eng_primaria",
-      "date": "14/10/2026",
-      "region": "Campania",
-      "province": "Caserta",
-      "school": "IC \"D. Cimarosa\" (Aversa)",
-      "classLabel": "Primaria Inglese (EEIL)",
-      "details": "24 ore/sett. fino ad avente diritto",
-      "source": "PDF URL",
-      "matchInfo": "Match PDF URL: \"inglese_sc._primaria\"",
-      "pdfFilename": "timbro_protocollo_Interpello_inglese_sc._primaria.pdf",
-      "url": "https://www.uat-caserta.it/wp-content/uploads/2026/10/timbro_protocollo_Interpello_inglese_sc._primaria.pdf"
-    },
-    {
-      "id": "real-11",
-      "badgeType": "Reale 2026/27",
-      "area": "Inglese",
-      "gradeId": "eng_primaria",
-      "date": "06/10/2026",
-      "region": "Campania",
-      "province": "Salerno",
-      "school": "IC Castellabate",
-      "classLabel": "Primaria Inglese (EEIL)",
-      "details": "Supplenza breve (OM 27/2026)",
-      "source": "HTML",
-      "matchInfo": "Match HTML: \"lingua inglese\"",
-      "pdfFilename": "",
-      "url": "https://www.mim.gov.it/web/miur-usr-campania/-/interpello-per-reclutamento-di-docenti-su-posto-lingua-inglese-scuola-primaria-cl-conc-comune-lingua-per-supplenza-breve-ai-sensi-dell-art-14-c-16-om-"
     }
   ]
 }
