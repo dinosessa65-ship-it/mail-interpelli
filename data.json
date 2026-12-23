@@ -1,6 +1,38 @@
 {
-  "updated_at": "23/12/2026 09:36",
+  "updated_at": "23/12/2026 16:55",
   "items": [
+    {
+      "id": "live-458213259597883663",
+      "badgeType": "Live USP",
+      "area": "Sostegno",
+      "gradeId": "sost_sec2",
+      "date": "23/12/2026",
+      "region": "Campania",
+      "province": "Caserta",
+      "school": "Decreto esclusione docente Carmela Vanore dalla I fascia GPS e correlata II fascia G.I. classe di concorso ADSS.",
+      "classLabel": "Sostegno Secondaria II grado",
+      "details": "Rilevato automaticamente da Caserta",
+      "source": "HTML",
+      "matchInfo": "Match HTML: ADSS",
+      "pdfFilename": "",
+      "url": "https://www.uat-caserta.it/2026/12/23/decreto-esclusione-docente-carmela-vanore-dalla-i-fascia-gps-e-correlata-ii-fascia-g-i-classe-di-concorso-adss/"
+    },
+    {
+      "id": "live-1253871839142642446",
+      "badgeType": "Live USP",
+      "area": "Inglese",
+      "gradeId": "eng_sec2",
+      "date": "23/12/2026",
+      "region": "Lombardia",
+      "province": "Cremona",
+      "school": "Interpello classe di concorso AS2B",
+      "classLabel": "Secondaria II grado Inglese",
+      "details": "Rilevato automaticamente da Cremona",
+      "source": "HTML",
+      "matchInfo": "Match HTML: AS2B",
+      "pdfFilename": "",
+      "url": "https://www.mim.gov.it/web/cremona/-/interpello-classe-di-concorso-as2b"
+    },
     {
       "id": "live-3544704597944352732",
       "badgeType": "Live USP",
@@ -2368,38 +2400,6 @@
       "matchInfo": "Match HTML: \"inglese\"",
       "pdfFilename": "",
       "url": "https://www.mim.gov.it/web/como/interpelli-ricerca-supplenti"
-    },
-    {
-      "id": "real-4",
-      "badgeType": "Reale 2026/27",
-      "area": "Inglese",
-      "gradeId": "eng_sec2",
-      "date": "25/11/2026",
-      "region": "Lombardia",
-      "province": "Varese",
-      "school": "Liceo Scientifico \"Sereni\" (Luino)",
-      "classLabel": "Secondaria II Inglese (AS2B)",
-      "details": "Spezzone 15 ore/sett.",
-      "source": "HTML",
-      "matchInfo": "Match HTML: \"AS2B\"",
-      "pdfFilename": "",
-      "url": "https://www.mim.gov.it/web/varese/-/interpello-liceo-scientifico-sereni-luino-spezzone-15-ore-lingua-inglese-classe-di-concorso-as2b"
-    },
-    {
-      "id": "real-8",
-      "badgeType": "Reale 2026/27",
-      "area": "Inglese",
-      "gradeId": "eng_primaria",
-      "date": "25/11/2026",
-      "region": "Campania",
-      "province": "Caserta",
-      "school": "IC \"L. Da Vinci\" (Villa Literno)",
-      "classLabel": "Primaria Inglese (EEIL)",
-      "details": "Supplenza breve (candidatura su Argo)",
-      "source": "PDF URL",
-      "matchInfo": "Match PDF URL: \"LINGUA-INGLESE\"",
-      "pdfFilename": "timbro_AVVISO-INTERPELLO-LINGUA-INGLESE-1.pdf",
-      "url": "https://www.uat-caserta.it/wp-content/uploads/2026/11/timbro_AVVISO-INTERPELLO-LINGUA-INGLESE-1.pdf"
     }
   ]
 }
