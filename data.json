@@ -1,6 +1,22 @@
 {
-  "updated_at": "29/12/2026 08:40",
+  "updated_at": "29/12/2026 16:51",
   "items": [
+    {
+      "id": "live-2214880564426565607",
+      "badgeType": "Live USP",
+      "area": "Inglese",
+      "gradeId": "eng_primaria",
+      "date": "29/12/2026",
+      "region": "Lombardia",
+      "province": "Varese",
+      "school": "Avviso interpello 29.12..2026 supplenze brevi AAAA- EEEE- ADEE",
+      "classLabel": "Primaria Inglese",
+      "details": "Rilevato automaticamente da Varese",
+      "source": "HTML",
+      "matchInfo": "Match HTML: EEEE",
+      "pdfFilename": "",
+      "url": "https://www.mim.gov.it/web/varese/-/avviso-interpello-29-12-2026-supplenze-brevi-aaaa-eeee-adee"
+    },
     {
       "id": "live-6400608977621760760",
       "badgeType": "Live USP",
@@ -2384,22 +2400,6 @@
       "matchInfo": "Match HTML: EEEE",
       "pdfFilename": "",
       "url": "https://www.mim.gov.it/web/varese/-/interpello-per-supplenza-su-classe-di-concorso-eeee-posto-comune-nella-scuola-primaria-sino-30-06-2027-h-15-i-c-a-de-gasperi-caronno-pertusella"
-    },
-    {
-      "id": "live-3755588154732857647",
-      "badgeType": "Live USP",
-      "area": "Sostegno",
-      "gradeId": "sost_sec1",
-      "date": "10/12/2026",
-      "region": "Lombardia",
-      "province": "Varese",
-      "school": "INTERPELLO PER SELEZIONE PERSONALE Classe di concorso ADMM posto di sostegno nella Scuola secondaria di I grado  I.C. “N. Tommaseo” - Busto Arsizio (VA) – A.S. 2026-2027",
-      "classLabel": "Sostegno Secondaria I grado",
-      "details": "Rilevato automaticamente da Varese",
-      "source": "HTML",
-      "matchInfo": "Match HTML: ADMM",
-      "pdfFilename": "",
-      "url": "https://www.mim.gov.it/web/varese/-/interpello-per-selezione-personale-classe-di-concorso-admm-posto-di-sostegno-nella-scuola-secondaria-di-i-grado-i-c-n-tommaseo-busto-arsizio-va-a-s-20"
     }
   ]
 }
